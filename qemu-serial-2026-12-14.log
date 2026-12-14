@@ -1,0 +1,107 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+=== RUN A no-load 10ms n=500 ===
+rtprobe — QNX 8.0 scheduling-latency probe
+period: 10000 us  samples: 500  load thread: off
+latency (us): min 556.3  mean 901.6  p50 721.2  p99 3693.4  max 27263.9
+over budget (>500 us): 500 / 500 (100.00%)
+verdict: FAIL (p99 3693.4 us vs budget 500 us)
+histogram (us, 20 buckets):
+      0.0 -  1363.2 us :    484 ################################################
+   1363.2 -  2726.4 us :      9 
+   2726.4 -  4089.6 us :      3 
+   4089.6 -  5452.8 us :      0 
+   5452.8 -  6816.0 us :      0 
+   6816.0 -  8179.2 us :      1 
+   8179.2 -  9542.4 us :      0 
+   9542.4 - 10905.6 us :      1 
+  10905.6 - 12268.8 us :      0 
+  12268.8 - 13632.0 us :      0 
+  13632.0 - 14995.1 us :      0 
+  14995.1 - 16358.3 us :      0 
+  16358.3 - 17721.5 us :      1 
+  17721.5 - 19084.7 us :      0 
+  19084.7 - 20447.9 us :      0 
+  20447.9 - 21811.1 us :      0 
+  21811.1 - 23174.3 us :      0 
+  23174.3 - 24537.5 us :      0 
+  24537.5 - 25900.7 us :      0 
+  25900.7 - 27263.9 us :      1 
+=== RUN B load 10ms n=500 ===
+rtprobe — QNX 8.0 scheduling-latency probe
+period: 10000 us  samples: 500  load thread: on
+latency (us): min 614.5  mean 1166.1  p50 697.6  p99 15184.2  max 35151.2
+over budget (>500 us): 500 / 500 (100.00%)
+verdict: FAIL (p99 15184.2 us vs budget 500 us)
+histogram (us, 20 buckets):
+      0.0 -  1757.6 us :    479 ###############################################
+   1757.6 -  3515.1 us :      9 
+   3515.1 -  5272.7 us :      3 
+   5272.7 -  7030.2 us :      0 
+   7030.2 -  8787.8 us :      0 
+   8787.8 - 10545.4 us :      0 
+  10545.4 - 12302.9 us :      1 
+  12302.9 - 14060.5 us :      1 
+  14060.5 - 15818.0 us :      3 
+  15818.0 - 17575.6 us :      0 
+  17575.6 - 19333.2 us :      0 
+  19333.2 - 21090.7 us :      0 
+  21090.7 - 22848.3 us :
+To exit QEMU, type <ctrl>a x
+
+[?7h      0 
+  22848.3 - 24605.Process count:23
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+8 us :      0 
+  24605.8 - 26363.4 us :      3 
+  26363.4 - 28121.0 us :      0 
+  28121.0 - 29878.5 us :      0 
+  29878.5 - 31636.1 us :      0 
+  31636.1 - 33393.6 us :      0 
+  33393.6 - 35151.2 us :      1 
+=== RUN C no-load 1ms n=2000 ===
+rtprobe — QNX 8.0 scheduling-latency probe
+period: 1000 us  samples: 2000  load thread: off
+latency (us): min 54.7  mean 390.5  p50 346.7  p99 1502.4  max 3460.9
+over budget (>500 us): 140 / 2000 (7.00%)
+verdict: FAIL (p99 1502.4 us vs budget 500 us)
+histogram (us, 20 buckets):
+      0.0 -   173.0 us :      6 
+    173.0 -   346.1 us :    980 ########################
+    346.1 -   519.1 us :    889 ######################
+    519.1 -   692.2 us :     57 #
+    692.2 -   865.2 us :     26 
+    865.2 -  1038.3 us :      4 
+   1038.3 -  1211.3 us :      9 
+   1211.3 -  1384.4 us :      6 
+   1384.4 -  1557.4 us :      6 
+   1557.4 -  1730.5 us :      0 
+   1730.5 -  1903.5 us :      6 
+   1903.5 -  2076.5 us :      2 
+   2076.5 -  2249.6 us :      1 
+   2249.6 -  2422.6 us :      2 
+   2422.6 -  2595.7 us :      2 
+   2595.7 -  2768.7 us :      1 
+   2768.7 -  2941.8 us :      1 
+   2941.8 -  3114.8 us :      0 
+   3114.8 -  3287.9 us :      0 
+   3287.9 -  3460.9 us :      2 
+=== RTPROBE ALL DONE ===
